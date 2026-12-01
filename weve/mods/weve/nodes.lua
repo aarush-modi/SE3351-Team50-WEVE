@@ -48,8 +48,10 @@ minetest.register_node("weve:door_locked_top", nodef({
 }))
 
 -- Info points (FR-03). The point id is stored in node metadata by the builder.
+-- WEVE-59 (UT2-02): brighter pedestal (6 -> 10), plus a glowing "i" marker above it (below) so an
+-- info point can be spotted from a room's doorway.
 minetest.register_node("weve:infopoint", nodef({
-	description = "Info point", drawtype = "nodebox", paramtype = "light", light_source = 6,
+	description = "Info point", drawtype = "nodebox", paramtype = "light", light_source = 10,
 	tiles = {"weve_infopoint.png", "weve_infopoint_side.png", "weve_infopoint_side.png", "weve_infopoint_side.png",
 		"weve_infopoint_side.png", "weve_infopoint.png"},
 	node_box = {type = "fixed", fixed = {{-0.15, -0.5, -0.15, 0.15, 0.3, 0.15}, {-0.35, 0.3, -0.35, 0.35, 0.5, 0.35}}},
@@ -61,6 +63,16 @@ minetest.register_node("weve:infopoint", nodef({
 		local id = minetest.get_meta(pos):get_string("poi")
 		if puncher and id ~= "" then weve.show_poi(puncher, id) end
 	end,
+}))
+
+-- Floating "i" marker one block above each info point (WEVE-59). Not solid and not pointable,
+-- so it never blocks a click on the pedestal below it or a visitor walking past.
+minetest.register_node("weve:infomarker", nodef({
+	description = "Info point marker", drawtype = "nodebox", paramtype = "light", light_source = 12,
+	sunlight_propagates = true, walkable = false, pointable = false, buildable_to = false,
+	tiles = {"weve_purple.png", "weve_purple.png", "weve_infomarker.png", "weve_infomarker.png",
+		"weve_infomarker.png", "weve_infomarker.png"},
+	node_box = {type = "fixed", fixed = {-0.22, -0.12, -0.22, 0.22, 0.32, 0.22}},
 }))
 
 -- Hub portal pads (FR-01)
