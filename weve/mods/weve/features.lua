@@ -112,25 +112,41 @@ function weve.show_guide(player)
 	minetest.show_formspec(name, "weve:guide", table.concat(fs))
 end
 
--- Intro / controls card (helps R-08) ------------------------------------------------------
+-- Intro / controls card (helps R-08). WEVE-58 (UT2-01): 2 of 3 Sprint 2 testers found the
+-- controls confusing at first, so the card now lists each Luanti control as a key and what it does,
+-- including the ones newcomers missed (Esc frees the mouse, right-click opens, T types a command).
+local CONTROLS = {
+	{"W A S D", "Walk forward, left, back, right"},
+	{"Mouse", "Look around (click in the game window first)"},
+	{"Space", "Jump; stairs and steps are walked up without jumping"},
+	{"Right-click", "Open an info point, a door or a building pad (trackpad: two-finger click)"},
+	{"Left-click", "Open the guide: quick travel and the guided tour"},
+	{"Esc", "Close a window, or free the mouse to leave the game"},
+	{"T", "Type a command, then Enter: /building teb, /go, /tour, /weve_help"},
+}
 local function show_intro(player)
-	local text = table.concat({
-		"Welcome to the Western Engineering Virtual Explorer (prototype).",
-		"",
-		"Move: W A S D. Look: mouse. Jump: Space.",
-		"Info points: purple pedestals. Right-click one to read about the space.",
-		"Buildings: right-click a purple pad on the hub (TEB, SEB, ACEB), or type /building teb.",
-		"Quick travel and guided tour: click with the guide item in your hand, or type /go.",
-		"Your location is shown at the top of the screen.",
-		"Grey doors lead to areas that are not part of the tour.",
-		"",
-		"No account is needed and no personal information is collected.",
+	local fs = {
+		"formspec_version[4]", "size[12,9.1]", "box[0,0;12,0.9;#4F2683]",
+		"label[0.4,0.45;How to explore WEVE (Western Engineering Virtual Explorer, prototype)]",
+		"label[0.4,1.3;Controls]",
+	}
+	for i, c in ipairs(CONTROLS) do
+		local y = 1.75 + (i - 1) * 0.5
+		fs[#fs + 1] = "box[0.4," .. (y - 0.2) .. ";2.3,0.42;#4F2683]"
+		fs[#fs + 1] = "label[0.55," .. y .. ";" .. E(c[1]) .. "]"
+		fs[#fs + 1] = "label[2.95," .. y .. ";" .. E(c[2]) .. "]"
+	end
+	local tips = table.concat({
+		"Info points are purple pedestals with a glowing \"i\" above them. Walk up to one and right-click it.",
+		"Building entrances are shown on screen with their distance. From the hub, right-click a purple pad.",
+		"Inside a building, follow the purple and gold signs to the showcase room. Grey doors are not part of the tour.",
+		"Your location is shown at the bottom of the screen. No account is needed and no personal information is collected.",
 	}, "\n")
-	minetest.show_formspec(player:get_player_name(), "weve:intro", table.concat({
-		"formspec_version[4]", "size[11,7.2]", "box[0,0;11,0.9;#4F2683]", "label[0.4,0.45;How to explore]",
-		"textarea[0.4,1.2;10.2,4.9;;;", E(text), "]",
-		"button_exit[3.8,6.2;3.4,0.8;start;Start exploring]",
-	}))
+	fs[#fs + 1] = "textarea[0.4,5.45;11.2,2.5;;;" .. E(tips) .. "]"
+	fs[#fs + 1] = "label[0.4,8.3;See this card again: the guide's Controls and help button, or type /weve_help]"
+	fs[#fs + 1] = "button_exit[8.4,7.95;3.2,0.8;start;Start exploring]"
+	minetest.show_formspec(player:get_player_name(), "weve:intro", table.concat(fs))
+	weve.track(player, "controls_card", "")
 end
 
 minetest.register_on_player_receive_fields(function(player, formname, fields)
@@ -232,7 +248,7 @@ local function setup_player(player)
 		offset = {x = 0, y = 0}, text = "", number = 0xFFFFFF, scale = {x = 100, y = 100}})
 	hud_add(player, {hud_elem_type = "text", position = {x = 0.01, y = 0.97}, alignment = {x = 1, y = -1},
 		offset = {x = 0, y = 0}, number = 0xE0D0F8, scale = {x = 100, y = 100},
-		text = "Right-click purple info points  |  Guide item or /go: quick travel and tour  |  /building teb, seb, aceb"})
+		text = "Right-click the purple \"i\" info points  |  Left-click: guide  |  Esc: free the mouse  |  /weve_help: controls"})
 	for _, code in ipairs({"teb", "seb", "aceb"}) do
 		local l = weve.lobbies[code]
 		hud_add(player, {hud_elem_type = "waypoint", name = building_label(code) .. " entrance", text = "m", number = 0xD8C8F0,
@@ -248,6 +264,9 @@ minetest.register_on_joinplayer(function(player)
 		minetest.after(1, function()
 			if player:is_player() then show_intro(player) end
 		end)
+	else
+		-- WEVE-58: returning visitors get a one-line reminder instead of the full card
+		minetest.chat_send_player(player:get_player_name(), "Welcome back. Type /weve_help (press T first) to see the controls again.")
 	end
 end)
 minetest.register_on_leaveplayer(function(player)

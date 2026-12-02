@@ -271,6 +271,7 @@ end
 local function infopoint(id)
 	local pp = POI_POS[id]
 	wset(pp.node.x, pp.node.y, pp.node.z, "weve:infopoint")
+	wset(pp.node.x, pp.node.y + 1, pp.node.z, "weve:infomarker")   -- WEVE-59: glowing "i" above the pedestal
 	table.insert(meta_jobs, {pos = pp.node, id = id})
 end
 -- a ground-floor room: floor, air up to `top`, ceiling above (current frame)
@@ -837,7 +838,7 @@ function weve.build_all(on_done)
 end
 
 local storage = minetest.get_mod_storage()
-local BUILD_VERSION = "15"   -- 15: WEVE-41 wayfinding signs, WEVE-40 stop 5 arrival (14: D-19, D-20)
+local BUILD_VERSION = "16"   -- 16: WEVE-59 info point markers (15: WEVE-41 signs, WEVE-40 stop 5; 14: D-19, D-20)
 
 function weve.ensure_built(force, on_done)
 	if not force and storage:get_string("built") == BUILD_VERSION then
