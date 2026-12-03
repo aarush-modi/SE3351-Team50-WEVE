@@ -6,7 +6,9 @@
 --     outline of every level (per 1 m cell). The tour spaces below follow the same plans; room
 --     numbers are given in the comments.
 --   * TEB is not in the plan set. Its north end and the bridge (TA.235) are on SEB-03, which fixes
---     its position and its 23 m width; its 100 m length is still an estimate from the satellite view.
+--     its position. WEVE-67 (Sprint 3) measured the outside on site: 96.9 x 22.6 m, main entrance on
+--     the east facade, 43.7 m from the north end (it was modelled as 100 x 23 m facing west, R-21).
+--     The lobby inside is not measured yet and keeps its earlier size.
 --
 -- Plan level 02 (rooms 1xxx) is the floor you walk in on, so it is the ground floor here.
 -- Levels 03, 04 and 05 are floors 2, 3 and 4. Level 01 is a lower level and is not modelled.
@@ -20,7 +22,9 @@ local SITE = weve.SITE
 -- TEB is built from a parametric shell; ACEB uses a local frame for its interior. ------------------
 -- lx runs along the entrance facade (left to right seen from outside), lz from that facade inwards.
 local BUILDINGS = {
-	teb = {name = "Thompson Engineering Building", short = "TEB", ox = 31, oz = 11, rot = "W", W = 100, D = 23, F = 4, cx = 18,
+	-- WEVE-68: entrance faces east (rot E); lx 0 is the south end, lx 96 the north end at z 11 (SEB-03).
+	-- Entrance centre 43.7 m from the north end (outer face z 11.5): z -32, lx 53. East facade x 53, as before.
+	teb = {name = "Thompson Engineering Building", short = "TEB", ox = 53, oz = -85, rot = "E", W = 97, D = 23, F = 4, cx = 53,
 		wall = N .. "limestone", trim = N .. "sandstone_trim", win = N .. "glass", period = 4, wincols = {[1] = true, [2] = true},
 		lobby = {half = 7, depth = 7, floor = N .. "tile", label = "Main lobby"},
 		corridor = {width = 3, floor = N .. "tile", label = "Main corridor"},
@@ -496,10 +500,12 @@ local function build_site()
 	fill(-22, -1, -86, -20, -1, HUB.z0, N .. "path")          -- ACEB south entrance EX.23: down the courtyard,
 	fill(-48, -1, -86, -20, -1, -84, N .. "path")             -- round the south end
 	fill(-48, -1, -84, -45, -1, -78, N .. "path")
-	fill(HUB.x1 + 1, -1, -8, 30, -1, -6, N .. "path")         -- TEB main entrance
 	fill(19, -1, HUB.z1 + 1, 21, -1, 19, N .. "path")          -- SEB: north, east under the bridge,
 	fill(19, -1, 17, 59, -1, 19, N .. "path")                  -- up the east side past the Pavilion,
 	fill(57, -1, 17, 59, -1, 85, N .. "path")                  -- then west into the SEB courtyard to EX.7
+	fill(55, -1, -35, 57, -1, 16, N .. "path")                 -- TEB main entrance (east facade, WEVE-68):
+	                                                           -- from the SEB path, south along the east side
+	fill(54, -1, -33, 54, -1, -31, N .. "path")
 	fill(12, -1, 83, 59, -1, 85, N .. "path")
 	fill(12, -1, 83, 14, -1, 105, N .. "path")
 	fill(8, -1, 104, 14, -1, 106, N .. "path")
@@ -838,7 +844,7 @@ function weve.build_all(on_done)
 end
 
 local storage = minetest.get_mod_storage()
-local BUILD_VERSION = "16"   -- 16: WEVE-59 info point markers (15: WEVE-41 signs, WEVE-40 stop 5; 14: D-19, D-20)
+local BUILD_VERSION = "17"   -- 17: WEVE-68 TEB length and east entrance; 16: WEVE-59 info point markers (15: WEVE-41 signs, WEVE-40 stop 5; 14: D-19, D-20)
 
 function weve.ensure_built(force, on_done)
 	if not force and storage:get_string("built") == BUILD_VERSION then

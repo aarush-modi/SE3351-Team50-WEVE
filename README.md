@@ -73,7 +73,7 @@ The SEB complex, the Claudette MacKay-Lassonde Pavilion (CMLP) and ACEB follow t
 - `weve/mods/weve/site_data.lua` holds **outlines only**: for each level, which 1 m cells are outside, inside the building, or exterior wall. The game builds the facade, floors and roof of every level from it. Interior rooms, walls, exits, stairs and the basement were removed before release.
 - **Interiors follow the Task 1 scope.** The plan commits to each building's exterior, its main ground-floor entrance area and one showcase room (Section 4), with approved interiors within 1 m (NFR-09). Other rooms, upper floors, the basement and the Pavilion are excluded (Doc 6). Those parts are closed: solid behind the walls, with grey doors where rooms open off the tour corridors (FR-02).
 - **The approved spaces are built by hand** in `build.lua`, with room numbers in the comments: the ACEB south entrance, ST.B, the Engineering Galleries, prototyping space 1440, the north atrium and its stairs; the SEB entrance EX.7, TA.104, TA.103, main corridor TA.101, the TA.121 lobby and lecture hall 1200.
-- **TEB** is not in the plan set. Only its north end and the bridge (corridor TA.235 on Level 03) are drawn. That fixes TEB's position and its 23 m width, but its 100 m length is still an estimate from the satellite view.
+- **TEB** is not in the plan set. Only its north end and the bridge (corridor TA.235 on Level 03) are drawn, which fixes TEB's position. Its outside was measured on site in Sprint 3 (WEVE-67): 96.9 x 22.6 m, with the main entrance on the east facade, 43.7 m from the north end. The model is 97 x 23 m with the entrance there. The lobby is not measured yet and keeps its earlier size.
 
 | Building                                      | Footprint (from the plans)    | Storeys               |
 | --------------------------------------------- | ----------------------------- | --------------------- |
@@ -82,7 +82,7 @@ The SEB complex, the Claudette MacKay-Lassonde Pavilion (CMLP) and ACEB follow t
 | SEB lecture-hall extension (1200, 2200, 2202) | 24 x 35 m                     | 2                     |
 | SEB tower over room 1076                      | 9 x 10 m                      | about 6 (roof plan)   |
 | CMLP                                          | 31 x 39 m                     | 3                     |
-| TEB                                           | 23 x 100 m (length estimated) | 4                     |
+| TEB                                           | 23 x 97 m (measured, WEVE-67) | 4                     |
 
 ## Edit the campus by hand
 
