@@ -49,7 +49,8 @@ Visitors get only the `interact` and `shout` privileges, so they cannot fly, pas
 ## How to explore
 
 - Move with W A S D, look with the mouse, jump with Space.
-- **Info points** are purple pedestals. Right-click one to open its panel with text, a photo and program links.
+- **Info points** are purple pedestals with a glowing purple "i" above them. Right-click one to open its panel with text, a photo and program links.
+- **Controls card:** first-time visitors see a card listing the controls. Press T, type `/weve_help` and press Enter to see it again. Known issue: on some Mac screens the card's text is cut off at the edge (WEVE-77).
 - **Choose a building:** right-click a purple pad on the hub plaza, or type `/building teb`, `/building seb` or `/building aceb`. `/building hub` returns to the start.
 - **Quick travel and guided tour:** left-click while holding the guide item (the only item in your hotbar), or type `/go`. The tour (`/tour`) visits all 10 info points in order with a **Next stop** button.
 - The bottom of the screen, just above the hotbar, always shows where you are, for example `TEB - Ground floor - Main lobby`.
@@ -117,4 +118,4 @@ Never commit the world folder (`map.sqlite`): it is binary and cannot be merged.
 
 ## AI use disclosure
 
-The game code, textures, photo placeholders, initial info-point text and this README were generated with Claude (Anthropic) on Nov 6, 2026, at Team 50's request, from the team's Task 1 plan. Claude test-ran the game on a Minetest 5.6.1 server and client. Team 50 reviewed and tested it: _(team to record who reviewed, when, and what was changed)_.
+The first version of the game code, textures, photo placeholders, info-point text and this README was generated with an AI assistant on Nov 6, 2026, at Team 50's request, from the team's Task 1 plan. Later changes in Sprints 1 to 3 were AI-assisted. Every change was reviewed by a team member in a pull request before it was merged (PRs #1 to #9), and tested by the team against the Task 2 test cases (TC-01 to TC-18), three peer reviews and five user tests with people outside the team. Info-point text and photos were checked by the team, and photos passed a two-person privacy review.
