@@ -15,6 +15,7 @@ To join or run it, see the [README](README.md).
 - **TEB uses the on-site measurements.** It is now 97 x 23 m (it was 100 x 23 m), and its main entrance is on the east side, 43.7 m from the north end. The walking path now leads to the new entrance (WEVE-68).
 - **Controls card.** First-time visitors see a card listing the controls. Type `/weve_help` to see it again (WEVE-60).
 - **Easier-to-spot info points.** A glowing purple "i" now sits above every info point (WEVE-60).
+- **Privacy fix.** The noticeboard in the Dean's office photo, which showed small headshots, is now blurred in the game and on the companion page (WEVE-78).
 
 ## Earlier sprints
 
@@ -31,7 +32,7 @@ To join or run it, see the [README](README.md).
 
 - **Peer review:** all three buildings are within tolerance (2 m outside, 1 m inside). Each was reviewed by a member who did not manage it, and all three were signed off on Dec 3 (WEVE-18).
 - **User tests:** 5 of 5 people from outside the team finished all three tasks. Their mean rating was 4.7 out of 5 (TC-17, WEVE-43).
-- **Regression:** the Sprint 3 Release Test page (WEVE-22) contains the TC-01 to TC-18 checklist; results and release sign-off are pending.
+- **Regression:** TC-01 to TC-18 all pass on the release commit (Dec 4). TC-14 (privacy) first failed on the Dean's office photo and passed after the privacy fix above. Results are on the Sprint 3 Release Test page (WEVE-22).
 
 ## Known issues
 
